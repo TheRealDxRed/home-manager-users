@@ -54,7 +54,10 @@
           home-manager.lib.homeManagerConfiguration {
             inherit pkgs;
             extraSpecialArgs = { inherit inputs; };
-            modules = [ module ];
+            modules = [
+              stylix.homeModules.stylix
+              module
+            ];
           };
       in
       {
