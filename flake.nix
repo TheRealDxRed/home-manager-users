@@ -44,13 +44,24 @@
       firefox-addons,
       ...
     }@inputs:
+    let
+      lib = nixpkgs.lib;
+      dirContents = builtins.readDir ./.;
+      userFiles = lib.filterAttrs (
+        n: t: (t == "regular" || t == "symlink") && lib.hasSuffix ".nix" n && n != "flake.nix"
+      ) dirContents;
+      homeModules = lib.mapAttrs' (
+        n: _: lib.nameValuePair (lib.removeSuffix ".nix" n) ("./${n}")
+      ) userFiles;
+    in
     flake-utils.lib.eachDefaultSystem (
       system:
       let
         pkgs = import nixpkgs { inherit system; };
-
-        mkUser =
-          module:
+      in
+      {
+        legacyPackages.homeConfigurations = builtins.mapAttrs (
+          user: module:
           home-manager.lib.homeManagerConfiguration {
             inherit pkgs;
             extraSpecialArgs = { inherit inputs; };
@@ -58,17 +69,11 @@
               stylix.homeModules.stylix
               module
             ];
-          };
-      in
-      {
-        legacyPackages.homeConfigurations = {
-          root = mkUser ./root.nix;
-          admin = mkUser ./admin.nix;
-
-          dev = mkUser ./dev.nix;
-          gaming = mkUser ./gaming.nix;
-          school = mkUser ./school.nix;
-        };
+          }
+        );
+      }
+      // {
+        homeManagerModules = homeModules;
       }
     );
 }
