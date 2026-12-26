@@ -25,7 +25,7 @@
       window_float_toggle = ''hl.dsp.window.float({action="toggle"})'';
 
       # very specific actions
-      alttab_script = ../../scripts/alt-tab.sh;
+      alttab_script = ../scripts/alt-tab.sh;
       alttab_forward = "hl.dsp.exec_cmd('${alttab_script} --reverse')";
       alttab_backward = "hl.dsp.exec_cmd('${alttab_script}')";
     in

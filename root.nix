@@ -1,4 +1,4 @@
-{ ... }:
+{ lib, ... }:
 {
   imports = [
     ./common/bundle-gui.nix
@@ -8,8 +8,8 @@
   ];
 
   programs.starship.settings.character = {
-    success_symbol = "[#](bold green)";
-    error_symbol = "[#](bold red)";
+    success_symbol = lib.mkForce "[#](bold green)";
+    error_symbol = lib.mkForce "[#](bold red)";
   };
 
   home.homeDirectory = "/root";
