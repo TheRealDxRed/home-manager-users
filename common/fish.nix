@@ -1,6 +1,6 @@
 { ... }:
 {
-    programs.fish = {
+  programs.fish = {
     enable = true;
 
     shellAliases = {
@@ -31,7 +31,8 @@
       build = "nix build";
       run = "nix run";
       develop = "nix develop -c $SHELL";
-      rebuild = "sudo nixos-rebuild switch --show-trace $argv";
+      hm-switch = "home-manager switch --show-trace --flake github:TheRealDxRed/home-manager-users#$(whoami)";
+      os-switch = "nixos-rebuild switch --show-trace --flake github:TheRealDxRed/nixos-systems#$(hostname)";
 
       y = ''
         set tmp (mktemp -t "yazi-cwd.XXXXXX")
