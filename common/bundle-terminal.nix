@@ -52,7 +52,7 @@
     hexyl
     miller
     glow
-    sherlock
+    # sherlock
 
     celluloid
   ];
