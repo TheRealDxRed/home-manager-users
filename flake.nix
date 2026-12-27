@@ -65,6 +65,7 @@
             extraSpecialArgs = { inherit inputs; };
             modules = [
               { home.username = username; }
+              { nixpkgs.config.allowUnfree = true; }
               stylix.homeModules.stylix
               module
             ];
