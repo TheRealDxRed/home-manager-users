@@ -4,6 +4,8 @@
     ./common/bundle-gui.nix
     ./common/bundle-terminal.nix
 
+    ./common/discord.nix
+
     ./stylix/ayu-winter.nix
   ];
 
