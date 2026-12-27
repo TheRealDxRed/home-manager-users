@@ -47,12 +47,10 @@
     ffmpegthumbnailer
     mediainfo
     imagemagick
-    unar
     fontpreview
     hexyl
     miller
     glow
-    # sherlock
 
     celluloid
   ];
