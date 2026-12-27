@@ -31,8 +31,8 @@
       build = "nix build";
       run = "nix run";
       develop = "nix develop -c $SHELL";
-      hm-switch = "home-manager switch --show-trace --flake github:TheRealDxRed/home-manager-users#$(whoami)";
-      os-switch = "nixos-rebuild switch --show-trace --flake github:TheRealDxRed/nixos-systems#$(hostname)";
+      hm-switch = "home-manager switch --show-trace --refresh --flake github:TheRealDxRed/home-manager-users#$(whoami)";
+      os-switch = "nixos-rebuild switch --show-trace --refresh --flake github:TheRealDxRed/nixos-systems#$(hostname)";
 
       y = ''
         set tmp (mktemp -t "yazi-cwd.XXXXXX")
