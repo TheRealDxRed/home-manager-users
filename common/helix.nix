@@ -94,7 +94,6 @@
         }
         {
           name = "qml";
-          auto-format = true;
           indent.tab-width = 2;
           indent.unit = "  ";
         }

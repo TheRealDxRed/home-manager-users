@@ -5,6 +5,10 @@
   ...
 }:
 {
+  home.packages = with pkgs; [
+    hyprshot
+  ];
+
   wayland.windowManager.hyprland =
     let
       # this generates lua code by directly parsing strings
@@ -113,6 +117,8 @@
             # basic shortcuts
             (bind "SUPER + RETURN" (exec "${pkgs.ghostty}/bin/ghostty --gtk-single-instance=true"))
             (bind "SUPER + SPACE" (exec "${pkgs.rofi}/bin/rofi -show drun"))
+            (bind "SUPER + S" (exec "hyprshot -m active -m window"))
+            (bind "SUPER + SHIFT + S" (exec "hyprshot -z -m region"))
 
             # window manipulation
             (bindo "SUPER + Q" window_close { locked = true; })
@@ -194,6 +200,13 @@
                 class = ".*";
               };
               float = true;
+            })
+
+            (rule {
+              match = {
+                class = "discord";
+              };
+              "hyprbars:no_bar" = true;
             })
           ];
 

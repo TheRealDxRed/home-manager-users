@@ -1,11 +1,14 @@
-{ pkgs, ... }:
+{ lib, ... }:
 {
-  home.packages = with pkgs; [
-    discord
-  ];
+  nixpkgs.config.allowUnfreePredicate =
+    pkg:
+    builtins.elem (lib.getName pkg) [
+      "discord"
+      "discord-unwrapped"
+    ];
 
   programs.discord = {
     enable = true;
-    disableUpdates = false;
+    settings.SKIP_HOST_UPDATE = false;
   };
 }
